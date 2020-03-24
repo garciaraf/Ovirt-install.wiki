@@ -1,162 +1,86 @@
-# Préparation des volumes disques avec LVM
- vgs
- lvs
- umount /dev/mapper/vg0-vmnol
- umount /vmimages
- lvresize -L -130G /dev/mapper/vg0-vmvol
- vgs
- lvcreate -n vmiso -L 30g vg0
- lvs
- lvcreate -n vmexpot -L 100g vg0
- lvs
- vgs
+**Préparation des volumes disques avec LVM**
+ 
+`vgs`
 
- lvresize -L -20g /vmexpot
- lvresize -L -20g vmexpot
- lvresize -L -20g /dev/mapper/vg0-vmexpot
- vgs
- df -h
- lvs
- mkdir /exports/data
- mkdir /exports/
- mkdir data
- ls
- cd data
- ls
- cd
- ls
- rm data
- rmdir data
- ls
- pws
- cd /exports/
- LS
- ls
- mkdir data
- cd data/
- ls
- cd ..
- mkdir iso
- mkdir export
- ls
- cd
- yum -y install http://resources.ovirt.org/pub/yum-repo/ovirt-release43.rpm
- cd /etc/yum.repos.d/
- ls
- mv ovir* /etc/yum.quattor.repos.d/
- cd
- cd /etc/yum.quattor.repos.d/
- ls
- cd
- yum -y install qemu-kvm libvirt virt-install bridge-utils vdsm
- cd /etc/yum.quattor.repos.d/
- ls
- cp linux.repo extra.repo
- vi extra.repo
- cd
- cd /etc/yum.quattor.repos.d/
- vi extra.repo
- touch extra.pkgs
- ls
- cd
- yum -y install qemu-kvm libvirt virt-install bridge-utils vdsm
- vi extra.repo
- cd /etc/yum.quattor.repos.d/
- vi extra.repo
- cd
- systemctl start libvirtd
- systemctl enable libvirtd
- groupadd -g 36 kvm
- useradd -u 36 -g kvm -M -d / -s /sbin/nologin vdsm
- cd /etc/exports.d/
- ls
- vi ovirt-engine-data-domain.exports
- cd
- chown -R 36:36 /exports/data
- chown -R 36:36 /exports/iso
- chown -R 36:36 /exports/export
- chmod 0755 /exports/data
- chmod 0755 /exports/iso
- chmod 0755 /exports/export
- cd .ssh
- vi authorized_keys
- cd
- locate httpd
- locate http
- cd /etc/ssh
- ls
- vi ssh_config
- cd
- locate iptables
- cd /etc/sysconfig/
- vi iptables-config
- cd
- cd .ssh
- ls
- cd
- cd /etc/ssh
- ls
- vi ssh_config
- vi sshd_config
- cd
- systemctl restart sshd
- cd /etc/sysconfig/network-scripts/
- ls
- vi ifcfg-br0
- vi ifcfg-en01
- ls
- vi ifcfg-eno1
- ifconfig
- cd
- cd /exports/
- ls
- cd
- cd /etc/exports.d/
- ls
- vi ovirt-engine-data-domain.exports
- exportfs -a
- cd
- yum -y install nfs-utils nfs-utils-lib
- chkconfig nfs on
- service rpcbind start
- service nfs start
- service nfslock start
- exportfs -a
- df -h
- mount
- cat /etc/mntab
- locate mnt
- locate mnta
- locate mnta*
- cat /etc/mtab
- service nfs stop
- service nfslock stop
- lsof
- who
- service nfs start
- exportfs -a
- systemctl status nfs
- cd /etc/exports.d/
- vi ovirt-engine-data-domain.exports
- cd
- cd /exports/
- ls
- cd data
- touch toto
- cd
- cd /etc/exports.d/
- vi ovirt-engine-data-domain.exports
- cd
- cd /exports/
- ls
- vi /etc/exports
- exportfs -a
- cd
- cd /etc/exports.d/
- cd
- vi /etc/exports
- exportfs -a
- service nfs restart
+`lvs`
+
+` umount /dev/mapper/vg0-vmnol`
+
+ `umount /vmimages`
+
+ `lvresize -L -130G /dev/mapper/vg0-vmvol`
+
+ `lvcreate -n vmiso -L 30g vg0`
+
+ `lvcreate -n vmexpot -L 100g vg0`
+ 
+**préparation des points de montage**
+
+` mkdir /exports/`
+
+ `mkdir /exports/data`
+
+ `mkdir /exports/iso`
+
+`mkdir /exports/export`
+
+` systemctl start libvirtd`
+
+ `systemctl enable libvirtd`
+
+ `groupadd -g 36 kvm`
+
+ `useradd -u 36 -g kvm  vdsm`
+
+` chown -R 36:36 /exports/data`
+
+ `chown -R 36:36 /exports/iso`
+
+ `chown -R 36:36 /exports/export`
+
+ `chmod 0755 /exports/data`
+
+ `chmod 0755 /exports/iso`
+
+ `chmod 0755 /exports/export`
+
+**Autorisation SSH de host2 vers host1**
+
+`cd .ssh`
+ `vi authorized_keys`
+
+ `cd /etc/ssh`
+ `vi ssh_config`
+
+ `systemctl restart sshd`
+
+**Préparation du bridge**
+
+` cd /etc/sysconfig/network-scripts/`
+
+ `vi ifcfg-br0`
+ `vi ifcfg-en01`
+
+ `ifconfig`
+
+**installation et démarrage NFS serveur**
+
+` yum -y install nfs-utils nfs-utils-lib`
+
+ `chkconfig nfs on`
+
+ `service rpcbind start`
+
+ `service nfs start`
+
+**export des volumes**
+
+ `vi /etc/exports`
+
+ `exportfs -a`
+
+ `service nfs restart`
+
  cd .ssh
  ls
  cd
